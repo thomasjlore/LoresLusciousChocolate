@@ -1,0 +1,1200 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lore’s Luscious Chocolate — Making Chocolate the New Health Food</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Fraunces (Artisanal Serif) & Plus Jakarta Sans (Clean Modern Sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cocoa: {
+              DEFAULT: '#3B2117',
+              light: '#543225',
+              dark: '#26140D',
+            },
+            parchment: {
+              DEFAULT: '#FAF6F0',
+              dark: '#F1E9DD',
+              card: '#FFFDF9',
+            },
+            sage: {
+              DEFAULT: '#3D6B48',
+              light: '#EBF2EC',
+              dark: '#2D5236',
+            },
+            terracotta: {
+              DEFAULT: '#C8643B',
+              light: '#F8EBE5',
+              dark: '#A94F2A',
+            },
+          },
+          fontFamily: {
+            serif: ['Fraunces', 'Georgia', 'serif'],
+            sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+          },
+          boxShadow: {
+            'botanical': '0 10px 30px -10px rgba(59, 33, 23, 0.12)',
+            'botanical-lg': '0 20px 45px -15px rgba(59, 33, 23, 0.18)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Custom subtle parchment grain texture & smooth drawer transitions */
+    body {
+      background-color: #FAF6F0;
+      color: #3B2117;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .parchment-texture {
+      background-image: radial-gradient(rgba(59, 33, 23, 0.04) 1px, transparent 0);
+      background-size: 20px 20px;
+    }
+    .drawer-backdrop {
+      transition: opacity 0.3s ease;
+    }
+    .drawer-panel {
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-terracotta selection:text-white overflow-x-hidden">
+
+  <!-- ==================== STICKY NAVIGATION BAR ==================== -->
+  <header class="sticky top-0 z-40 bg-parchment/95 backdrop-blur-md border-b border-cocoa/10">
+    <!-- Top Promo Micro-Banner -->
+    <div class="bg-cocoa text-parchment text-xs sm:text-sm py-2 px-4 text-center font-medium tracking-wide">
+      🌱 Free shipping on orders over $40 • <button onclick="openVarietyModal()" class="underline decoration-terracotta underline-offset-2 hover:text-terracotta transition">Save 15% when you build a 4-Bar Variety Box</button>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Brand Logo & Name -->
+        <a href="#" class="flex items-center gap-3 group focus:outline-none">
+          <!-- Inline SVG Botanical Cocoa-Pod & Leaf Logo Mark -->
+          <div class="w-11 h-11 rounded-2xl bg-parchment-dark border border-cocoa/15 flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
+            <svg class="w-8 h-8" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <!-- Left Botanical Leaf Wreath -->
+              <path d="M18 48C12 41 11 30 16 20" stroke="#3B2117" stroke-width="2.4" stroke-linecap="round"/>
+              <path d="M14 38C9 37 7 33 8 29C12 29 15 33 14 38Z" fill="#3D6B48" stroke="#3B2117" stroke-width="1.8"/>
+              <path d="M15 28C11 26 10 22 12 18C16 19 17 24 15 28Z" fill="#3D6B48" stroke="#3B2117" stroke-width="1.8"/>
+              <!-- Right Botanical Leaf Wreath -->
+              <path d="M46 48C52 41 53 30 48 20" stroke="#3B2117" stroke-width="2.4" stroke-linecap="round"/>
+              <path d="M50 38C55 37 57 33 56 29C52 29 49 33 50 38Z" fill="#3D6B48" stroke="#3B2117" stroke-width="1.8"/>
+              <path d="M49 28C53 26 54 22 52 18C48 19 47 24 49 28Z" fill="#3D6B48" stroke="#3B2117" stroke-width="1.8"/>
+              <!-- Top Stem & Sprout Leaves -->
+              <path d="M32 16V10" stroke="#3B2117" stroke-width="2.4" stroke-linecap="round"/>
+              <path d="M32 13C27 10 22 11 20 14C24 17 29 16 32 13Z" fill="#3D6B48" stroke="#3B2117" stroke-width="1.8"/>
+              <path d="M32 13C37 10 42 11 44 14C40 17 35 16 32 13Z" fill="#C8643B" stroke="#3B2117" stroke-width="1.8"/>
+              <!-- Central Cacao Pod -->
+              <path d="M32 17C24 22 21 33 25 44C27 48 30 51 32 53C34 51 37 48 39 44C43 33 40 22 32 17Z" fill="#C8643B" stroke="#3B2117" stroke-width="2.4" stroke-linejoin="round"/>
+              <!-- Cacao Pod Ridges & Beans -->
+              <path d="M32 18V52" stroke="#3B2117" stroke-width="1.8"/>
+              <path d="M27 25C29 27 30 31 28 35" stroke="#FAF6F0" stroke-width="1.8" stroke-linecap="round"/>
+              <path d="M37 25C35 27 34 31 36 35" stroke="#FAF6F0" stroke-width="1.8" stroke-linecap="round"/>
+              <circle cx="32" cy="36" r="2.2" fill="#FAF6F0"/>
+              <circle cx="32" cy="43" r="2" fill="#FAF6F0"/>
+            </svg>
+          </div>
+          <div class="leading-tight">
+            <span class="block font-serif font-bold text-lg sm:text-xl text-cocoa tracking-tight">Lore’s Luscious</span>
+            <span class="block text-xs font-semibold uppercase tracking-[0.2em] text-terracotta">Chocolate</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden md:flex items-center gap-8 text-sm font-semibold text-cocoa/85">
+          <a href="#shop" class="hover:text-terracotta transition py-2">Shop</a>
+          <a href="#how-it-works" class="hover:text-terracotta transition py-2">Our Veggies</a>
+          <a href="#why" class="hover:text-terracotta transition py-2">For Parents</a>
+          <a href="#testimonials" class="hover:text-terracotta transition py-2">Our Story</a>
+        </nav>
+
+        <!-- Actions: Variety Pack CTA + Shopping Cart Button + Mobile Menu Toggle -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <button onclick="openVarietyModal()" class="hidden sm:inline-flex items-center gap-2 bg-sage hover:bg-sage-dark text-white text-sm font-semibold px-4 py-2.5 rounded-full shadow-sm transition cursor-pointer">
+            <span>Shop Variety Packs</span>
+          </button>
+
+          <!-- Cart Trigger -->
+          <button onclick="toggleCart(true)" aria-label="Open Shopping Cart" class="relative p-3 rounded-full bg-parchment-dark hover:bg-cocoa hover:text-parchment text-cocoa transition cursor-pointer">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+            </svg>
+            <span id="cart-badge" class="absolute -top-1 -right-1 bg-terracotta text-white text-[11px] font-bold w-5 h-5 rounded-full flex items-center justify-center shadow-sm">0</span>
+          </button>
+
+          <!-- Mobile Menu Button -->
+          <button id="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Toggle Menu" class="md:hidden p-3 rounded-full text-cocoa hover:bg-parchment-dark transition">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Dropdown -->
+    <div id="mobile-menu" class="hidden md:hidden bg-parchment border-t border-cocoa/10 px-4 pt-3 pb-6 space-y-3">
+      <a href="#shop" onclick="toggleMobileMenu()" class="block py-2 text-base font-semibold text-cocoa hover:text-terracotta">Shop</a>
+      <a href="#how-it-works" onclick="toggleMobileMenu()" class="block py-2 text-base font-semibold text-cocoa hover:text-terracotta">Our Veggies</a>
+      <a href="#why" onclick="toggleMobileMenu()" class="block py-2 text-base font-semibold text-cocoa hover:text-terracotta">For Parents</a>
+      <a href="#testimonials" onclick="toggleMobileMenu()" class="block py-2 text-base font-semibold text-cocoa hover:text-terracotta">Our Story</a>
+      <button onclick="toggleMobileMenu(); openVarietyModal();" class="w-full mt-2 bg-sage text-white font-semibold py-3 rounded-full shadow-sm">
+        Shop Variety Packs (Save 15%)
+      </button>
+    </div>
+  </header>
+
+  <!-- ==================== HERO SECTION ==================== -->
+  <section class="relative overflow-hidden parchment-texture pt-10 pb-16 sm:pt-16 sm:pb-24">
+    <!-- Decorative Soft Botanical Blobs -->
+    <div class="pointer-events-none absolute -top-24 -right-24 w-96 h-96 rounded-full bg-sage/10 blur-3xl"></div>
+    <div class="pointer-events-none absolute top-40 -left-24 w-80 h-80 rounded-full bg-terracotta/10 blur-3xl"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <!-- Hero Left Content -->
+        <div class="lg:col-span-7 text-center lg:text-left">
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-sage-light border border-sage/20 text-sage-dark text-xs sm:text-sm font-bold tracking-wide mb-6">
+            <span>100% Vegan • Real Whole Vegetables • Zero "Green" Taste</span>
+          </div>
+
+          <h1 class="font-serif font-bold text-4xl sm:text-5xl lg:text-6xl text-cocoa leading-[1.1] tracking-tight mb-6">
+            Making Chocolate the <span class="text-terracotta italic">New Health Food.</span>
+          </h1>
+
+          <p class="text-base sm:text-lg text-cocoa/80 leading-relaxed max-w-2xl mx-auto lg:mx-0 mb-8">
+            Rich, velvety plant-based chocolate infused with micro-milled spinach, sweet potato, red beet, and pumpkin. Crafted so kids devour their daily greens—and adults never have to choose between indulgence and nutrition.
+          </p>
+
+          <!-- Primary & Secondary CTAs -->
+          <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 mb-7">
+            <button onclick="openVarietyModal()" class="w-full sm:w-auto bg-terracotta hover:bg-terracotta-dark text-white font-bold text-base px-8 py-4 rounded-full shadow-botanical hover:shadow-botanical-lg transform hover:-translate-y-0.5 transition cursor-pointer">
+              Build Your Variety Box
+            </button>
+            <a href="#how-it-works" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 text-cocoa hover:text-terracotta font-bold text-base px-6 py-4 rounded-full border-2 border-cocoa/15 hover:border-terracotta/40 bg-parchment-card transition">
+              <span>Take the Taste-Test Challenge →</span>
+            </a>
+          </div>
+
+          <!-- Trust Micro-Copy -->
+          <div class="flex flex-wrap items-center justify-center lg:justify-start gap-x-4 gap-y-2 text-xs sm:text-sm font-semibold text-sage-dark">
+            <span class="inline-flex items-center gap-1.5">
+              <svg class="w-4 h-4 text-sage" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+              Dairy-Free
+            </span>
+            <span>•</span>
+            <span class="inline-flex items-center gap-1.5">
+              <svg class="w-4 h-4 text-sage" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+              Nut-Free
+            </span>
+            <span>•</span>
+            <span class="inline-flex items-center gap-1.5">
+              <svg class="w-4 h-4 text-sage" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+              Soy-Free
+            </span>
+            <span>•</span>
+            <span class="inline-flex items-center gap-1.5">
+              <svg class="w-4 h-4 text-sage" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+              School-Lunch Safe
+            </span>
+          </div>
+        </div>
+
+        <!-- Hero Right Visual Showcase (Custom Artisanal SVG Chocolate Bar & Botanical Illustration) -->
+        <div class="lg:col-span-5">
+          <div class="relative mx-auto max-w-md">
+            <!-- Main Artisanal Card -->
+            <div class="bg-parchment-card rounded-3xl p-6 sm:p-8 border border-cocoa/10 shadow-botanical-lg relative overflow-hidden">
+              <div class="flex items-center justify-between mb-4">
+                <span class="text-xs font-bold uppercase tracking-widest text-terracotta bg-terracotta-light px-3 py-1 rounded-full">Garden-to-Bar Craft</span>
+                <span class="text-xs font-bold text-cocoa/60">2.5 OZ / 70G</span>
+              </div>
+
+              <!-- Custom SVG Chocolate Bar & Whole Vegetables Artwork -->
+              <svg class="w-full h-auto my-2" viewBox="0 0 400 310" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Artisanal vegan chocolate bar surrounded by spinach, sweet potato, and red beet illustrations">
+                <!-- Warm Circle Backdrop -->
+                <circle cx="200" cy="155" r="130" fill="#F1E9DD"/>
+                <circle cx="200" cy="155" r="108" stroke="#3D6B48" stroke-width="1.5" stroke-dasharray="5 5" opacity="0.45"/>
+
+                <!-- Botanical Spinach Leaves (Top Left) -->
+                <g transform="translate(54, 48) rotate(-18)">
+                  <path d="M35 70C12 62 4 34 22 12C34 -2 54 4 58 22C62 42 48 64 35 70Z" fill="#3D6B48" stroke="#3B2117" stroke-width="2.5"/>
+                  <path d="M35 70C35 50 37 32 42 16" stroke="#FAF6F0" stroke-width="2" stroke-linecap="round"/>
+                  <path d="M36 46C28 42 23 36 21 30" stroke="#FAF6F0" stroke-width="1.5" stroke-linecap="round"/>
+                  <path d="M37 34C43 30 47 25 49 20" stroke="#FAF6F0" stroke-width="1.5" stroke-linecap="round"/>
+                </g>
+
+                <!-- Red Beetroot (Bottom Left) -->
+                <g transform="translate(46, 178)">
+                  <path d="M36 22C32 10 24 4 18 6M38 22C40 8 46 2 52 5" stroke="#3D6B48" stroke-width="3" stroke-linecap="round"/>
+                  <path d="M37 22C19 22 12 38 16 54C20 68 33 78 37 86C41 78 54 68 58 54C62 38 55 22 37 22Z" fill="#9E2A3B" stroke="#3B2117" stroke-width="2.5"/>
+                  <path d="M26 36C24 44 26 52 31 58" stroke="#FAF6F0" stroke-width="2" stroke-linecap="round" opacity="0.65"/>
+                </g>
+
+                <!-- Sweet Potato / Carrot (Bottom Right) -->
+                <g transform="translate(278, 172) rotate(16)">
+                  <path d="M32 16C28 6 22 2 18 4M34 16C38 5 44 2 48 5" stroke="#3D6B48" stroke-width="3" stroke-linecap="round"/>
+                  <path d="M33 16C20 18 16 36 21 58C24 72 30 82 33 88C36 82 42 72 45 58C50 36 46 18 33 16Z" fill="#C8643B" stroke="#3B2117" stroke-width="2.5"/>
+                  <path d="M25 32H34M31 46H41M26 60H35" stroke="#3B2117" stroke-width="2" stroke-linecap="round" opacity="0.5"/>
+                </g>
+
+                <!-- Tilted Artisanal Chocolate Bar -->
+                <g transform="translate(122, 34) rotate(7)">
+                  <!-- Drop Shadow -->
+                  <rect x="8" y="12" width="168" height="236" rx="18" fill="#3B2117" opacity="0.16"/>
+                  <!-- Main Chocolate Slab -->
+                  <rect x="0" y="0" width="168" height="236" rx="18" fill="#3B2117"/>
+                  <!-- Inner Molded Squares (2x3 Grid) -->
+                  <rect x="14" y="14" width="64" height="58" rx="8" fill="#4E2C1F" stroke="#683D2C" stroke-width="2"/>
+                  <rect x="90" y="14" width="64" height="58" rx="8" fill="#4E2C1F" stroke="#683D2C" stroke-width="2"/>
+                  <rect x="14" y="84" width="64" height="58" rx="8" fill="#4E2C1F" stroke="#683D2C" stroke-width="2"/>
+                  <rect x="90" y="84" width="64" height="58" rx="8" fill="#4E2C1F" stroke="#683D2C" stroke-width="2"/>
+
+                  <!-- Embossed Botanical Leaf on Top Squares -->
+                  <path d="M46 53C38 48 37 37 46 31C55 37 54 48 46 53Z" stroke="#C8643B" stroke-width="2" fill="none"/>
+                  <path d="M122 53C114 48 113 37 122 31C131 37 130 48 122 53Z" stroke="#3D6B48" stroke-width="2" fill="none"/>
+
+                  <!-- Torn Foil & Parchment Wrapper Bottom Half -->
+                  <path d="M-3 128L22 120L46 131L74 118L102 130L132 119L171 129V222C171 232 163 240 153 240H15C5 240 -3 232 -3 222V128Z" fill="#FAF6F0" stroke="#3B2117" stroke-width="2.5"/>
+                  <!-- Wrapper Gold/Terracotta Accent Band -->
+                  <rect x="-2" y="145" width="172" height="68" fill="#C8643B"/>
+                  <text x="84" y="175" text-anchor="middle" fill="#FAF6F0" font-family="Fraunces, Georgia, serif" font-weight="700" font-size="18">Lore’s Luscious</text>
+                  <text x="84" y="196" text-anchor="middle" fill="#FAF6F0" font-family="Plus Jakarta Sans, sans-serif" font-weight="600" font-size="10" letter-spacing="2">VEGGIE-INFUSED</text>
+                </g>
+              </svg>
+
+              <!-- Floating Kid & Parent Approval Pill -->
+              <div class="mt-2 bg-parchment rounded-2xl p-3.5 border border-cocoa/10 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-2.5">
+                  <span class="w-9 h-9 rounded-full bg-sage text-white flex items-center justify-center font-bold text-sm">★ 4.9</span>
+                  <div>
+                    <p class="text-xs font-bold text-cocoa">Picky-Eater Certified</p>
+                    <p class="text-[11px] text-cocoa/70">98% of kids couldn't guess the veggies</p>
+                  </div>
+                </div>
+                <button onclick="openVarietyModal()" class="text-xs font-bold text-terracotta hover:underline cursor-pointer">Try All 4 →</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SOCIAL PROOF / TRUST BAR ==================== -->
+  <section class="bg-parchment-dark border-y border-cocoa/10 py-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Endorsed By Placeholders -->
+      <div class="text-center mb-8">
+        <p class="text-xs font-bold uppercase tracking-[0.22em] text-cocoa/55 mb-4">As Featured In & Endorsed By</p>
+        <div class="flex flex-wrap items-center justify-center gap-6 sm:gap-12 text-cocoa/75">
+          <span class="font-serif italic text-lg sm:text-xl font-semibold">Pediatric Nutrition Daily</span>
+          <span class="hidden sm:inline text-cocoa/25">•</span>
+          <span class="font-serif text-lg sm:text-xl font-bold tracking-tight">Plant-Based Living</span>
+          <span class="hidden sm:inline text-cocoa/25">•</span>
+          <span class="font-sans text-sm sm:text-base font-extrabold uppercase tracking-widest border border-cocoa/25 px-3 py-1 rounded-lg">Clean Label Project</span>
+        </div>
+      </div>
+
+      <!-- Quick Stat Strip -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6 pt-6 border-t border-cocoa/10">
+        <div class="bg-parchment-card rounded-2xl p-5 border border-cocoa/10 flex items-center gap-4">
+          <div class="w-12 h-12 rounded-2xl bg-sage-light text-sage flex items-center justify-center shrink-0 font-serif font-bold text-xl">100%</div>
+          <div>
+            <p class="font-bold text-cocoa text-sm sm:text-base">100% Real Vegetables</p>
+            <p class="text-xs sm:text-sm text-cocoa/70">Never synthetic extracts</p>
+          </div>
+        </div>
+
+        <div class="bg-parchment-card rounded-2xl p-5 border border-cocoa/10 flex items-center gap-4">
+          <div class="w-12 h-12 rounded-2xl bg-terracotta-light text-terracotta flex items-center justify-center shrink-0 font-serif font-bold text-lg">&lt;20μm</div>
+          <div>
+            <p class="font-bold text-cocoa text-sm sm:text-base">&lt; 20 Micron Mill</p>
+            <p class="text-xs sm:text-sm text-cocoa/70">Silky-smooth texture, zero grit</p>
+          </div>
+        </div>
+
+        <div class="bg-parchment-card rounded-2xl p-5 border border-cocoa/10 flex items-center gap-4">
+          <div class="w-12 h-12 rounded-2xl bg-cocoa text-parchment flex items-center justify-center shrink-0 font-serif font-bold text-lg">4.9★</div>
+          <div>
+            <p class="font-bold text-cocoa text-sm sm:text-base">4.9/5 Stars</p>
+            <p class="text-xs sm:text-sm text-cocoa/70">From 500+ Picky Eaters & Chocoholics</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== THE "WHY" SECTION (TWO BIG WINS) ==================== -->
+  <section id="why" class="py-16 sm:py-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-14">
+        <span class="text-xs font-bold uppercase tracking-[0.2em] text-terracotta">Designed for the Whole Household</span>
+        <h2 class="font-serif font-bold text-3xl sm:text-4xl lg:text-5xl text-cocoa mt-2 mb-4">One Bar. Two Big Wins.</h2>
+        <p class="text-base sm:text-lg text-cocoa/80">
+          We didn’t make a "healthy" candy that tastes like cardboard. We made artisan vegan chocolate that happens to pack real garden nutrition.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <!-- Column 1: For Parents & Picky Eaters -->
+        <div class="bg-parchment-card rounded-3xl p-8 sm:p-10 border border-cocoa/10 shadow-botanical flex flex-col justify-between relative overflow-hidden">
+          <div class="absolute top-0 right-0 w-32 h-32 bg-sage/10 rounded-bl-full pointer-events-none"></div>
+          <div>
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sage-light text-sage-dark text-xs font-bold uppercase tracking-wider mb-5">
+              <span>For Parents & Picky Eaters</span>
+            </div>
+            <h3 class="font-serif font-bold text-2xl sm:text-3xl text-cocoa mb-4">Dinner-Table Peace, Finally.</h3>
+            <p class="text-cocoa/80 leading-relaxed text-base mb-6">
+              Tired of negotiating over three bites of broccoli? We hide nutrient-dense spinach, kale, sweet potato, and carrot inside creamy, school-safe vegan "mylk" chocolate. Your kids get essential Vitamin A, Iron, and prebiotic fiber—and they’ll just think it’s dessert.
+            </p>
+          </div>
+          <div class="pt-5 border-t border-cocoa/10 flex flex-wrap gap-2">
+            <span class="text-xs font-semibold bg-parchment px-3 py-1.5 rounded-full text-cocoa">🥦 Hidden Spinach & Kale</span>
+            <span class="text-xs font-semibold bg-parchment px-3 py-1.5 rounded-full text-cocoa">🎒 100% Nut-Free School Safe</span>
+            <span class="text-xs font-semibold bg-parchment px-3 py-1.5 rounded-full text-cocoa">✨ Vitamin A & Iron</span>
+          </div>
+        </div>
+
+        <!-- Column 2: For Busy, Health-Minded Adults -->
+        <div class="bg-cocoa text-parchment rounded-3xl p-8 sm:p-10 shadow-botanical flex flex-col justify-between relative overflow-hidden">
+          <div class="absolute top-0 right-0 w-32 h-32 bg-terracotta/20 rounded-bl-full pointer-events-none"></div>
+          <div>
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-terracotta/25 text-terracotta-light text-xs font-bold uppercase tracking-wider mb-5">
+              <span>For Busy, Health-Minded Adults</span>
+            </div>
+            <h3 class="font-serif font-bold text-2xl sm:text-3xl text-parchment mb-4">Upgrade Your 3 PM Chocolate Ritual.</h3>
+            <p class="text-parchment/85 leading-relaxed text-base mb-6">
+              Skip the chalky protein bars and artificial sugar alcohols. Our 70% single-origin dark chocolate blends seamlessly with red beet, roasted pumpkin, and purple carrot for natural antioxidants, clean energy, and rich cocoa depth.
+            </p>
+          </div>
+          <div class="pt-5 border-t border-parchment/15 flex flex-wrap gap-2">
+            <span class="text-xs font-semibold bg-cocoa-light px-3 py-1.5 rounded-full text-parchment">🍫 70% Single-Origin Cacao</span>
+            <span class="text-xs font-semibold bg-cocoa-light px-3 py-1.5 rounded-full text-parchment">⚡ Beet Nitric Oxide</span>
+            <span class="text-xs font-semibold bg-cocoa-light px-3 py-1.5 rounded-full text-parchment">🌿 Zero Sugar Alcohols</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FEATURED PRODUCTS GRID ==================== -->
+  <section id="shop" class="py-16 sm:py-24 bg-parchment-dark/60 border-y border-cocoa/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-[0.2em] text-sage">Small-Batch Botanical Confectionery</span>
+          <h2 class="font-serif font-bold text-3xl sm:text-4xl lg:text-5xl text-cocoa mt-2">Meet the Garden-to-Bar Lineup</h2>
+          <p class="text-base sm:text-lg text-cocoa/80 mt-2">Four signature flavors engineered for pure cocoa bliss.</p>
+        </div>
+
+        <!-- Interactive Filter Tabs -->
+        <div class="inline-flex p-1.5 rounded-full bg-parchment border border-cocoa/15 self-start md:self-auto" role="tablist">
+          <button onclick="filterProducts('all')" data-filter="all" class="filter-tab active px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-cocoa text-parchment transition cursor-pointer">
+            All Flavors (4)
+          </button>
+          <button onclick="filterProducts('kids')" data-filter="kids" class="filter-tab px-4 py-2 rounded-full text-xs sm:text-sm font-bold text-cocoa/75 hover:text-cocoa transition cursor-pointer">
+            Kid Favorites
+          </button>
+          <button onclick="filterProducts('adults')" data-filter="adults" class="filter-tab px-4 py-2 rounded-full text-xs sm:text-sm font-bold text-cocoa/75 hover:text-cocoa transition cursor-pointer">
+            Adult Bestsellers
+          </button>
+        </div>
+      </div>
+
+      <!-- 4 Product Cards Grid -->
+      <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-7">
+        <!-- Rendered cleanly by JS for interactive filtering and cart binding -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== INTERACTIVE VARIETY BOX BANNER ==================== -->
+  <section class="py-16 sm:py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="bg-sage rounded-3xl p-8 sm:p-12 text-white shadow-botanical-lg relative overflow-hidden">
+        <div class="pointer-events-none absolute -right-16 -bottom-16 w-72 h-72 rounded-full bg-white/10 blur-2xl"></div>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative">
+          <div class="lg:col-span-8">
+            <span class="inline-block bg-white/20 text-white text-xs font-bold uppercase tracking-widest px-3.5 py-1 rounded-full mb-4">Most Popular Bundle • Save 15%</span>
+            <h2 class="font-serif font-bold text-3xl sm:text-4xl mb-3">Build Your 4-Bar Family Variety Box</h2>
+            <p class="text-white/90 text-base sm:text-lg max-w-2xl">
+              Mix and match any 4 full-size bars—two creamy oat-milk bars for the kids’ lunchboxes and two rich dark chocolate bars for your afternoon break. Automatically save 15% ($18.67 instead of $21.96).
+            </p>
+          </div>
+          <div class="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col items-stretch sm:items-center lg:items-end gap-3">
+            <button onclick="openVarietyModal()" class="bg-parchment text-cocoa hover:bg-white font-bold text-base px-8 py-4 rounded-full shadow-md transition cursor-pointer text-center">
+              Customize My 4-Bar Box →
+            </button>
+            <span class="text-xs text-white/80 text-center lg:text-right">Extra 10% off with monthly delivery</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== HOW IT WORKS (WHERE DID THE VEGGIES GO?) ==================== -->
+  <section id="how-it-works" class="py-16 sm:py-24 bg-parchment-card border-y border-cocoa/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <span class="text-xs font-bold uppercase tracking-[0.2em] text-terracotta">Our Food-Science Secret</span>
+        <h2 class="font-serif font-bold text-3xl sm:text-4xl lg:text-5xl text-cocoa mt-2 mb-4">Where Did the Veggies Go?</h2>
+        <p class="text-base sm:text-lg text-cocoa/80">
+          Most veggie snacks fail because you can taste or feel the plants. We solved both in three gentle, whole-food steps:
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <!-- Step 1 -->
+        <div class="bg-parchment rounded-3xl p-8 border border-cocoa/10 relative">
+          <div class="w-12 h-12 rounded-2xl bg-sage text-white font-serif font-bold text-xl flex items-center justify-center mb-6 shadow-sm">1</div>
+          <h3 class="font-serif font-bold text-2xl text-cocoa mb-3">Low-Temp Dehydration</h3>
+          <p class="text-cocoa/80 leading-relaxed">
+            We gently dry farm-fresh vegetables to lock in heat-sensitive vitamins and natural sweetness—preserving whole-food phytonutrients without high-heat degradation.
+          </p>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="bg-parchment rounded-3xl p-8 border border-cocoa/10 relative">
+          <div class="w-12 h-12 rounded-2xl bg-terracotta text-white font-serif font-bold text-xl flex items-center justify-center mb-6 shadow-sm">2</div>
+          <h3 class="font-serif font-bold text-2xl text-cocoa mb-3">Ultra-Fine Micro-Milling</h3>
+          <p class="text-cocoa/80 leading-relaxed">
+            We mill every vegetable below 20 microns—finer than cocoa particles—so your tongue registers nothing but silky, tempered chocolate with zero gritty texture.
+          </p>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="bg-parchment rounded-3xl p-8 border border-cocoa/10 relative">
+          <div class="w-12 h-12 rounded-2xl bg-cocoa text-parchment font-serif font-bold text-xl flex items-center justify-center mb-6 shadow-sm">3</div>
+          <h3 class="font-serif font-bold text-2xl text-cocoa mb-3">Ethical Cacao Pairing</h3>
+          <p class="text-cocoa/80 leading-relaxed">
+            We match each vegetable’s natural flavor profile to single-origin cacao—using sweet root veggies to balance bitterness so cocoa always leads the bite.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TESTIMONIALS ==================== -->
+  <section id="testimonials" class="py-16 sm:py-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-14">
+        <span class="text-xs font-bold uppercase tracking-[0.2em] text-sage">Real Families • Real Chocoholics</span>
+        <h2 class="font-serif font-bold text-3xl sm:text-4xl lg:text-5xl text-cocoa mt-2">Approved by the Toughest Critics</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+        <!-- Quote 1 -->
+        <div class="bg-parchment-card rounded-3xl p-8 sm:p-10 border border-cocoa/10 shadow-botanical flex flex-col justify-between">
+          <div>
+            <div class="flex items-center gap-1 text-terracotta text-lg mb-4" aria-label="5 out of 5 stars">
+              ★★★★★
+            </div>
+            <blockquote class="font-serif italic text-xl sm:text-2xl text-cocoa leading-relaxed mb-6">
+              “My 6-year-old refuses anything green on his plate, yet he asked for a second square of the Velvet Garden Bar after school. Total game-changer.”
+            </blockquote>
+          </div>
+          <div class="flex items-center gap-3 pt-4 border-t border-cocoa/10">
+            <div class="w-10 h-10 rounded-full bg-sage-light text-sage-dark font-bold flex items-center justify-center">MR</div>
+            <div>
+              <p class="font-bold text-cocoa text-sm">Maya R.</p>
+              <p class="text-xs text-cocoa/65">Mom of two • Verified Buyer</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quote 2 -->
+        <div class="bg-parchment-card rounded-3xl p-8 sm:p-10 border border-cocoa/10 shadow-botanical flex flex-col justify-between">
+          <div>
+            <div class="flex items-center gap-1 text-terracotta text-lg mb-4" aria-label="5 out of 5 stars">
+              ★★★★★
+            </div>
+            <blockquote class="font-serif italic text-xl sm:text-2xl text-cocoa leading-relaxed mb-6">
+              “I eat dark chocolate every single afternoon. Ruby Truffle tastes like an artisanal $10 bar, and knowing it has real beet and purple carrot in it makes it a no-brainer.”
+            </blockquote>
+          </div>
+          <div class="flex items-center gap-3 pt-4 border-t border-cocoa/10">
+            <div class="w-10 h-10 rounded-full bg-terracotta-light text-terracotta-dark font-bold flex items-center justify-center">DK</div>
+            <div>
+              <p class="font-bold text-cocoa text-sm">David K.</p>
+              <p class="text-xs text-cocoa/65">Verified Buyer</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== GUARANTEE & FINAL CTA BANNER ==================== -->
+  <section class="py-12 sm:py-20 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-5xl mx-auto bg-cocoa text-parchment rounded-3xl p-8 sm:p-14 text-center shadow-botanical-lg relative overflow-hidden">
+      <div class="pointer-events-none absolute -top-20 -left-20 w-64 h-64 rounded-full bg-sage/25 blur-3xl"></div>
+      <div class="pointer-events-none absolute -bottom-20 -right-20 w-64 h-64 rounded-full bg-terracotta/25 blur-3xl"></div>
+
+      <div class="relative z-10 max-w-2xl mx-auto">
+        <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-parchment/10 border border-parchment/20 text-2xl mb-5">
+          🛡️
+        </div>
+        <h2 class="font-serif font-bold text-3xl sm:text-4xl lg:text-5xl mb-4">The Picky-Eater & Chocoholic Promise</h2>
+        <p class="text-parchment/85 text-base sm:text-lg leading-relaxed mb-8">
+          Try any Lore’s Variety Pack risk-free. If your kids detect the veggies—or if it isn’t the richest vegan chocolate you’ve tasted—we’ll refund your first order in full.
+        </p>
+        <button onclick="openVarietyModal()" class="w-full sm:w-auto bg-terracotta hover:bg-terracotta-dark text-white font-bold text-base sm:text-lg px-8 py-4 rounded-full shadow-lg transform hover:-translate-y-0.5 transition cursor-pointer">
+          Get 15% Off Your First Family Variety Pack
+        </button>
+        <p class="text-xs sm:text-sm text-parchment/70 mt-4 font-medium">
+          Free shipping on orders over $40 • Pause or cancel subscriptions anytime.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-parchment-dark border-t border-cocoa/10 pt-16 pb-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 pb-12 border-b border-cocoa/10">
+        <!-- Brand Column -->
+        <div class="lg:col-span-5">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-10 h-10 rounded-xl bg-parchment border border-cocoa/15 flex items-center justify-center">
+              <svg class="w-7 h-7" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M18 48C12 41 11 30 16 20" stroke="#3B2117" stroke-width="2.4" stroke-linecap="round"/>
+                <path d="M14 38C9 37 7 33 8 29C12 29 15 33 14 38Z" fill="#3D6B48" stroke="#3B2117" stroke-width="1.8"/>
+                <path d="M46 48C52 41 53 30 48 20" stroke="#3B2117" stroke-width="2.4" stroke-linecap="round"/>
+                <path d="M50 38C55 37 57 33 56 29C52 29 49 33 50 38Z" fill="#3D6B48" stroke="#3B2117" stroke-width="1.8"/>
+                <path d="M32 16V10" stroke="#3B2117" stroke-width="2.4" stroke-linecap="round"/>
+                <path d="M32 17C24 22 21 33 25 44C27 48 30 51 32 53C34 51 37 48 39 44C43 33 40 22 32 17Z" fill="#C8643B" stroke="#3B2117" stroke-width="2.4"/>
+              </svg>
+            </div>
+            <div>
+              <span class="font-serif font-bold text-xl text-cocoa">Lore’s Luscious Chocolate</span>
+            </div>
+          </div>
+          <p class="font-serif italic text-lg text-cocoa/80 mb-4">
+            Making chocolate the new health food.
+          </p>
+          <p class="text-sm text-cocoa/70 max-w-sm">
+            100% plant-based, dairy-free, nut-free, and soy-free chocolate infused with real micro-milled vegetables.
+          </p>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="lg:col-span-3">
+          <h3 class="font-bold text-xs uppercase tracking-widest text-cocoa/60 mb-4">Explore</h3>
+          <ul class="space-y-2.5 text-sm font-semibold text-cocoa/85">
+            <li><a href="#shop" class="hover:text-terracotta transition">Shop All</a></li>
+            <li><button onclick="showInfoModal('Wholesale & School Programs', 'We supply nut-free, school-safe packs to independent grocers, pediatric wellness clinics, and private school lunch programs. Contact wholesale@loresluscious.com for case pricing.')" class="hover:text-terracotta transition text-left cursor-pointer">Wholesale & School Programs</button></li>
+            <li><button onclick="showInfoModal('Allergen & Nutrition Facts', 'All Lore’s Luscious Chocolate bars are produced in a dedicated 100% dairy-free, peanut-free, tree-nut-free, and soy-free facility. Sweetened solely with unrefined organic coconut sugar and whole root vegetables.')" class="hover:text-terracotta transition text-left cursor-pointer">Allergen & Nutrition Facts</button></li>
+            <li><button onclick="showInfoModal('Frequently Asked Questions', 'Q: Can kids taste the vegetables? A: No! Our <20-micron milling process removes all fibrous texture, and single-origin cacao leads every bite. Q: How do you ship in warm weather? A: From May–September we include insulated thermal liners and ice packs.')" class="hover:text-terracotta transition text-left cursor-pointer">FAQ</button></li>
+            <li><button onclick="showInfoModal('Contact Us', 'Have a question about your order or a picky eater at home? Reach our team anytime at hello@loresluscious.com.')" class="hover:text-terracotta transition text-left cursor-pointer">Contact Us</button></li>
+          </ul>
+        </div>
+
+        <!-- Newsletter Signup -->
+        <div class="lg:col-span-4">
+          <h3 class="font-serif font-bold text-xl text-cocoa mb-2">Join the Garden-to-Bar Club</h3>
+          <p class="text-sm text-cocoa/80 mb-4">
+            Get <span class="font-bold text-terracotta">10% off</span> + our <span class="font-semibold">“Stealth Nutrition”</span> recipe guide.
+          </p>
+          <form id="newsletter-form" onsubmit="handleNewsletterSubmit(event)" class="flex flex-col sm:flex-row gap-2">
+            <input type="email" id="newsletter-email" required placeholder="Enter your email address" class="flex-1 px-4 py-3 rounded-full bg-parchment border border-cocoa/20 text-sm text-cocoa placeholder:text-cocoa/45 focus:outline-none focus:border-sage" />
+            <button type="submit" class="bg-cocoa hover:bg-cocoa-light text-parchment font-bold text-sm px-6 py-3 rounded-full transition cursor-pointer whitespace-nowrap">
+              Join the Club
+            </button>
+          </form>
+          <p id="newsletter-feedback" class="hidden text-xs font-bold text-sage-dark mt-2.5 bg-sage-light px-3.5 py-2 rounded-xl border border-sage/20">
+            🌿 Welcome to the club! Use code <span class="underline">VEGGIE10</span> for 10% off—your Stealth Nutrition guide is on its way.
+          </p>
+        </div>
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-cocoa/60">
+        <p>© 2026 Lore’s Luscious Chocolate LLC. All rights reserved.</p>
+        <p>Crafted with real plants & ethical cacao.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== SLIDE-OUT CART DRAWER ==================== -->
+  <div id="cart-backdrop" onclick="toggleCart(false)" class="fixed inset-0 bg-cocoa/50 backdrop-blur-xs z-50 hidden opacity-0 drawer-backdrop"></div>
+  <aside id="cart-drawer" aria-label="Shopping Cart" class="fixed top-0 right-0 h-full w-full max-w-md bg-parchment shadow-2xl z-50 transform translate-x-full drawer-panel flex flex-col">
+    <!-- Cart Header -->
+    <div class="p-6 border-b border-cocoa/10 flex items-center justify-between bg-parchment-card">
+      <div>
+        <h2 class="font-serif font-bold text-2xl text-cocoa">Your Chocolate Box</h2>
+        <p id="shipping-progress-text" class="text-xs font-semibold text-sage-dark mt-0.5">Add $40.00 more for FREE shipping!</p>
+      </div>
+      <button onclick="toggleCart(false)" aria-label="Close Cart" class="p-2.5 rounded-full hover:bg-parchment-dark text-cocoa transition cursor-pointer">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+
+    <!-- Free Shipping Progress Bar -->
+    <div class="px-6 py-2.5 bg-parchment-dark/70 border-b border-cocoa/10">
+      <div class="w-full h-2 bg-cocoa/10 rounded-full overflow-hidden">
+        <div id="shipping-progress-bar" class="h-full bg-sage transition-all duration-300" style="width: 0%"></div>
+      </div>
+    </div>
+
+    <!-- Cart Items List -->
+    <div id="cart-items-container" class="flex-1 overflow-y-auto p-6 space-y-4">
+      <!-- Populated dynamically -->
+    </div>
+
+    <!-- Cart Footer / Checkout Summary -->
+    <div id="cart-footer" class="p-6 border-t border-cocoa/10 bg-parchment-card space-y-4">
+      <div class="space-y-1.5 text-sm">
+        <div class="flex justify-between text-cocoa/75">
+          <span>Subtotal</span>
+          <span id="cart-subtotal">$0.00</span>
+        </div>
+        <div id="cart-discount-row" class="hidden justify-between text-sage-dark font-semibold">
+          <span>Bundle / Subscription Savings</span>
+          <span id="cart-discount">-$0.00</span>
+        </div>
+        <div class="flex justify-between text-cocoa/75">
+          <span>Shipping</span>
+          <span id="cart-shipping">$4.99</span>
+        </div>
+        <div class="flex justify-between font-bold text-lg text-cocoa pt-2 border-t border-cocoa/10">
+          <span>Total</span>
+          <span id="cart-total">$0.00</span>
+        </div>
+      </div>
+
+      <button onclick="handleCheckout()" id="checkout-btn" class="w-full bg-terracotta hover:bg-terracotta-dark disabled:opacity-50 text-white font-bold py-4 rounded-full shadow-md transition cursor-pointer">
+        Proceed to Checkout
+      </button>
+    </div>
+  </aside>
+
+  <!-- ==================== 4-BAR VARIETY BOX BUILDER MODAL ==================== -->
+  <div id="variety-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-cocoa/60 backdrop-blur-xs">
+    <div class="bg-parchment rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-cocoa/15 p-6 sm:p-8 relative">
+      <div class="flex items-start justify-between gap-4 mb-5">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-sage bg-sage-light px-3 py-1 rounded-full">Automatic 15% Bundle Discount</span>
+          <h2 class="font-serif font-bold text-2xl sm:text-3xl text-cocoa mt-2">Build Your 4-Bar Variety Box</h2>
+          <p class="text-sm text-cocoa/75">Pick any 4 bars below. Mix kid-friendly oat-milk and adult dark bars!</p>
+        </div>
+        <button onclick="closeVarietyModal()" aria-label="Close Builder" class="p-2.5 rounded-full bg-parchment-dark hover:bg-cocoa hover:text-white text-cocoa transition cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <!-- Purchase Frequency Toggle -->
+      <div class="bg-parchment-card p-3 rounded-2xl border border-cocoa/10 flex flex-col sm:flex-row items-center justify-between gap-3 mb-5">
+        <span class="text-xs font-bold uppercase tracking-wider text-cocoa/70">Delivery Option:</span>
+        <div class="inline-flex rounded-full bg-parchment-dark p-1 w-full sm:w-auto">
+          <button type="button" id="freq-onetime" onclick="setBoxFrequency('onetime')" class="flex-1 sm:flex-initial px-4 py-1.5 rounded-full text-xs font-bold bg-cocoa text-parchment transition cursor-pointer">
+            One-Time (15% Off)
+          </button>
+          <button type="button" id="freq-sub" onclick="setBoxFrequency('sub')" class="flex-1 sm:flex-initial px-4 py-1.5 rounded-full text-xs font-bold text-cocoa/75 hover:text-cocoa transition cursor-pointer">
+            Monthly Sub (+10% Extra Off)
+          </button>
+        </div>
+      </div>
+
+      <!-- 4 Bar Selector Rows -->
+      <div id="variety-selectors" class="space-y-3 mb-6">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Box Progress & Add Bundle Button -->
+      <div class="bg-parchment-card rounded-2xl p-4 border border-cocoa/10 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div>
+          <p class="text-sm font-bold text-cocoa">
+            Selected: <span id="variety-count" class="text-terracotta">4</span> / 4 Bars
+          </p>
+          <p class="text-xs text-cocoa/70">
+            Regular: <span class="line-through">$21.96</span> → Bundle Price: <span id="variety-price" class="font-bold text-sage-dark text-sm">$18.67</span>
+          </p>
+        </div>
+        <button id="add-variety-btn" onclick="addVarietyBoxToCart()" class="w-full sm:w-auto bg-terracotta hover:bg-terracotta-dark disabled:opacity-40 text-white font-bold px-7 py-3.5 rounded-full shadow-sm transition cursor-pointer">
+          Add 4-Bar Box to Cart
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== GENERIC INFO / CHECKOUT CONFIRMATION MODAL ==================== -->
+  <div id="info-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-cocoa/60 backdrop-blur-xs">
+    <div class="bg-parchment rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-cocoa/15 text-center">
+      <div class="w-12 h-12 rounded-2xl bg-sage-light text-sage mx-auto flex items-center justify-center text-xl mb-4">🌿</div>
+      <h3 id="info-modal-title" class="font-serif font-bold text-2xl text-cocoa mb-3">Title</h3>
+      <p id="info-modal-body" class="text-sm text-cocoa/80 leading-relaxed mb-6">Message</p>
+      <button onclick="closeInfoModal()" class="w-full bg-cocoa hover:bg-cocoa-light text-parchment font-bold py-3 rounded-full transition cursor-pointer">
+        Got It
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden bg-cocoa text-parchment text-sm font-semibold px-5 py-3 rounded-full shadow-xl border border-parchment/15 items-center gap-2">
+    <span class="text-sage-light">✓</span>
+    <span id="toast-msg">Added to your chocolate box!</span>
+  </div>
+
+  <!-- ==================== INTERACTIVE JAVASCRIPT ==================== -->
+  <script>
+    // Product Catalog matching exact landing page copy
+    const PRODUCTS = [
+      {
+        id: 'velvet-garden',
+        name: 'Velvet Garden Bar',
+        badge: 'Kid Favorite',
+        category: 'kids',
+        baseAndVeggies: '55% Oat-Milk Chocolate + Spinach & Kale',
+        tastingNotes: 'Creamy, smooth, and classic—zero leafy aftertaste.',
+        boost: 'Rich in Iron, Folate & Vitamin K.',
+        price: 5.49,
+        accentColor: '#3D6B48',
+        barColor: '#5C3828'
+      },
+      {
+        id: 'golden-harvest',
+        name: 'Golden Harvest Bites',
+        badge: 'Lunchbox Ready',
+        category: 'kids',
+        baseAndVeggies: 'Creamy Vegan "Mylk" Chocolate + Sweet Potato & Carrot',
+        tastingNotes: 'Caramel-like natural sweetness from slow-roasted root veggies.',
+        boost: 'Packed with Beta-Carotene (Vitamin A) & fiber.',
+        price: 5.49,
+        accentColor: '#C8643B',
+        barColor: '#6A412F'
+      },
+      {
+        id: 'ruby-truffle',
+        name: 'Ruby Truffle Square',
+        badge: 'Adult Bestseller',
+        category: 'adults',
+        baseAndVeggies: '70% Single-Origin Dark Chocolate + Red Beet & Purple Carrot',
+        tastingNotes: 'Bold dark cocoa with subtle, earthy berry undertones.',
+        boost: 'Natural nitric oxide & polyphenols for afternoon focus.',
+        price: 5.49,
+        accentColor: '#9E2A3B',
+        barColor: '#3B2117'
+      },
+      {
+        id: 'spiced-pumpkin',
+        name: 'Spiced Pumpkin Bark',
+        badge: 'Seasonal Crunch',
+        category: 'adults',
+        baseAndVeggies: '65% Dark Chocolate + Roasted Pumpkin, Zucchini & Pepitas',
+        tastingNotes: 'Crisp, nutty crunch balanced by warm autumn spice.',
+        boost: 'High in Magnesium, Zinc & plant protein.',
+        price: 5.49,
+        accentColor: '#B86B28',
+        barColor: '#46281C'
+      }
+    ];
+
+    // Application State
+    let cart = [];
+    let currentFilter = 'all';
+    let varietyCounts = {
+      'velvet-garden': 1,
+      'golden-harvest': 1,
+      'ruby-truffle': 1,
+      'spiced-pumpkin': 1
+    };
+    let boxFrequency = 'onetime'; // 'onetime' (15% off) | 'sub' (25% total off)
+
+    // Generate Stylized SVG Product Card Artwork
+    function getProductSVG(product) {
+      return `
+        <svg class="w-full h-36" viewBox="0 0 260 150" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect width="260" height="150" rx="16" fill="#F1E9DD"/>
+          <circle cx="130" cy="75" r="56" fill="${product.accentColor}" opacity="0.14"/>
+          <!-- Botanical Leaf Left -->
+          <path d="M74 96C56 88 52 66 66 52C76 62 78 82 74 96Z" fill="${product.accentColor}" stroke="#3B2117" stroke-width="2"/>
+          <path d="M72 92C68 78 67 66 67 56" stroke="#FAF6F0" stroke-width="1.5" stroke-linecap="round"/>
+          <!-- Botanical Leaf Right -->
+          <path d="M186 96C204 88 208 66 194 52C184 62 182 82 186 96Z" fill="#3D6B48" stroke="#3B2117" stroke-width="2"/>
+          <path d="M188 92C192 78 193 66 193 56" stroke="#FAF6F0" stroke-width="1.5" stroke-linecap="round"/>
+          <!-- Artisanal Bar -->
+          <g transform="translate(88, 16)">
+            <rect x="4" y="6" width="84" height="116" rx="10" fill="#3B2117" opacity="0.15"/>
+            <rect x="0" y="0" width="84" height="116" rx="10" fill="${product.barColor}"/>
+            <rect x="9" y="9" width="29" height="26" rx="4" fill="#FAF6F0" fill-opacity="0.08" stroke="#FAF6F0" stroke-opacity="0.2"/>
+            <rect x="46" y="9" width="29" height="26" rx="4" fill="#FAF6F0" fill-opacity="0.08" stroke="#FAF6F0" stroke-opacity="0.2"/>
+            <!-- Wrapper -->
+            <path d="M-2 54L16 49L34 56L54 48L72 55L86 50V108C86 113 82 118 76 118H8C2 118 -2 113 -2 108V54Z" fill="#FAF6F0" stroke="#3B2117" stroke-width="2"/>
+            <rect x="-1" y="66" width="86" height="36" fill="${product.accentColor}"/>
+            <text x="42" y="83" text-anchor="middle" fill="#FAF6F0" font-family="Fraunces, Georgia, serif" font-weight="700" font-size="10">Lore’s</text>
+            <text x="42" y="95" text-anchor="middle" fill="#FAF6F0" font-family="Plus Jakarta Sans, sans-serif" font-weight="600" font-size="6.5" letter-spacing="1">REAL VEGGIES</text>
+          </g>
+        </svg>
+      `;
+    }
+
+    // Render Product Grid
+    function renderProducts() {
+      const grid = document.getElementById('products-grid');
+      const filtered = currentFilter === 'all'
+        ? PRODUCTS
+        : PRODUCTS.filter(p => p.category === currentFilter);
+
+      grid.innerHTML = filtered.map(product => `
+        <article class="bg-parchment-card rounded-3xl p-5 border border-cocoa/10 shadow-botanical flex flex-col justify-between hover:-translate-y-1 transition duration-300">
+          <div>
+            <div class="relative mb-4">
+              ${getProductSVG(product)}
+              <span class="absolute top-3 left-3 text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-parchment/95 text-cocoa border border-cocoa/10 shadow-xs">
+                ${product.badge}
+              </span>
+            </div>
+
+            <h3 class="font-serif font-bold text-xl text-cocoa mb-1.5">${product.name}</h3>
+            <p class="text-xs font-bold text-terracotta mb-3">${product.baseAndVeggies}</p>
+            <p class="text-sm text-cocoa/80 leading-relaxed mb-3">${product.tastingNotes}</p>
+          </div>
+
+          <div class="pt-4 border-t border-cocoa/10 space-y-4">
+            <div class="bg-sage-light/70 rounded-xl px-3 py-2 text-xs font-semibold text-sage-dark">
+              ✨ ${product.boost}
+            </div>
+            <button onclick="addSingleToCart('${product.id}')" class="w-full bg-cocoa hover:bg-terracotta text-parchment font-bold text-sm py-3.5 px-4 rounded-full transition cursor-pointer flex items-center justify-center gap-2">
+              <span>Add to Box — $${product.price.toFixed(2)}</span>
+            </button>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    // Filter Products Tabs
+    function filterProducts(category) {
+      currentFilter = category;
+      document.querySelectorAll('.filter-tab').forEach(btn => {
+        const isActive = btn.dataset.filter === category;
+        btn.classList.toggle('bg-cocoa', isActive);
+        btn.classList.toggle('text-parchment', isActive);
+        btn.classList.toggle('text-cocoa/75', !isActive);
+      });
+      renderProducts();
+    }
+
+    // Cart Management
+    function addSingleToCart(productId) {
+      const product = PRODUCTS.find(p => p.id === productId);
+      if (!product) return;
+
+      const existing = cart.find(item => item.id === productId && !item.isBundle);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({
+          id: product.id,
+          name: product.name,
+          subtitle: product.baseAndVeggies,
+          price: product.price,
+          originalPrice: product.price,
+          qty: 1,
+          isBundle: false
+        });
+      }
+      updateCartUI();
+      showToast(`Added ${product.name} to your box!`);
+    }
+
+    function updateItemQty(index, delta) {
+      if (!cart[index]) return;
+      cart[index].qty += delta;
+      if (cart[index].qty <= 0) {
+        cart.splice(index, 1);
+      }
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const badge = document.getElementById('cart-badge');
+      const container = document.getElementById('cart-items-container');
+      const subtotalEl = document.getElementById('cart-subtotal');
+      const discountRow = document.getElementById('cart-discount-row');
+      const discountEl = document.getElementById('cart-discount');
+      const shippingEl = document.getElementById('cart-shipping');
+      const totalEl = document.getElementById('cart-total');
+      const progressText = document.getElementById('shipping-progress-text');
+      const progressBar = document.getElementById('shipping-progress-bar');
+      const checkoutBtn = document.getElementById('checkout-btn');
+
+      const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+      badge.textContent = totalItems;
+
+      if (cart.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-12">
+            <div class="w-16 h-16 rounded-full bg-parchment-dark mx-auto flex items-center justify-center text-2xl mb-3">🍫</div>
+            <p class="font-serif font-bold text-xl text-cocoa mb-1">Your chocolate box is empty</p>
+            <p class="text-sm text-cocoa/70 mb-6">Add single bars or build a 4-bar variety pack for 15% off.</p>
+            <button onclick="toggleCart(false); openVarietyModal();" class="bg-sage text-white font-bold text-sm px-6 py-3 rounded-full hover:bg-sage-dark transition cursor-pointer">
+              Build a 4-Bar Variety Box
+            </button>
+          </div>
+        `;
+        subtotalEl.textContent = '$0.00';
+        discountRow.classList.add('hidden');
+        shippingEl.textContent = '$4.99';
+        totalEl.textContent = '$0.00';
+        progressText.textContent = 'Add $40.00 more for FREE shipping!';
+        progressBar.style.width = '0%';
+        checkoutBtn.disabled = true;
+        return;
+      }
+
+      checkoutBtn.disabled = false;
+
+      let rawSubtotal = 0;
+      let discountedSubtotal = 0;
+
+      container.innerHTML = cart.map((item, idx) => {
+        rawSubtotal += item.originalPrice * item.qty;
+        discountedSubtotal += item.price * item.qty;
+        return `
+          <div class="bg-parchment-card p-4 rounded-2xl border border-cocoa/10 flex items-center justify-between gap-3">
+            <div class="flex-1 min-w-0">
+              <p class="font-serif font-bold text-base text-cocoa truncate">${item.name}</p>
+              <p class="text-xs text-cocoa/70 line-clamp-2">${item.subtitle}</p>
+              <p class="text-sm font-bold text-terracotta mt-1">$${(item.price * item.qty).toFixed(2)}</p>
+            </div>
+            <div class="flex items-center gap-2 bg-parchment rounded-full border border-cocoa/15 px-2 py-1">
+              <button onclick="updateItemQty(${idx}, -1)" aria-label="Decrease quantity" class="w-7 h-7 rounded-full hover:bg-parchment-dark font-bold text-cocoa cursor-pointer">−</button>
+              <span class="text-xs font-bold w-5 text-center">${item.qty}</span>
+              <button onclick="updateItemQty(${idx}, 1)" aria-label="Increase quantity" class="w-7 h-7 rounded-full hover:bg-parchment-dark font-bold text-cocoa cursor-pointer">+</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const savings = rawSubtotal - discountedSubtotal;
+      if (savings > 0.01) {
+        discountRow.classList.remove('hidden');
+        discountRow.classList.add('flex');
+        discountEl.textContent = `-$${savings.toFixed(2)}`;
+      } else {
+        discountRow.classList.add('hidden');
+        discountRow.classList.remove('flex');
+      }
+
+      const freeShippingThreshold = 40;
+      const remainingForFreeShip = Math.max(0, freeShippingThreshold - discountedSubtotal);
+      const progressPct = Math.min(100, (discountedSubtotal / freeShippingThreshold) * 100);
+
+      progressBar.style.width = `${progressPct}%`;
+      if (remainingForFreeShip === 0) {
+        progressText.textContent = '🎉 You unlocked FREE insulated shipping!';
+        shippingEl.textContent = 'FREE';
+      } else {
+        progressText.textContent = `Add $${remainingForFreeShip.toFixed(2)} more for FREE shipping!`;
+        shippingEl.textContent = '$4.99';
+      }
+
+      const shippingCost = remainingForFreeShip === 0 ? 0 : 4.99;
+      const finalTotal = discountedSubtotal + shippingCost;
+
+      subtotalEl.textContent = `$${rawSubtotal.toFixed(2)}`;
+      totalEl.textContent = `$${finalTotal.toFixed(2)}`;
+    }
+
+    function toggleCart(open) {
+      const backdrop = document.getElementById('cart-backdrop');
+      const drawer = document.getElementById('cart-drawer');
+      if (open) {
+        backdrop.classList.remove('hidden');
+        setTimeout(() => {
+          backdrop.classList.remove('opacity-0');
+          drawer.classList.remove('translate-x-full');
+        }, 10);
+      } else {
+        backdrop.classList.add('opacity-0');
+        drawer.classList.add('translate-x-full');
+        setTimeout(() => {
+          backdrop.classList.add('hidden');
+        }, 300);
+      }
+    }
+
+    // 4-Bar Variety Box Builder Logic
+    function openVarietyModal() {
+      renderVarietySelectors();
+      const modal = document.getElementById('variety-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeVarietyModal() {
+      const modal = document.getElementById('variety-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function setBoxFrequency(freq) {
+      boxFrequency = freq;
+      const onetimeBtn = document.getElementById('freq-onetime');
+      const subBtn = document.getElementById('freq-sub');
+
+      if (freq === 'onetime') {
+        onetimeBtn.classList.add('bg-cocoa', 'text-parchment');
+        onetimeBtn.classList.remove('text-cocoa/75');
+        subBtn.classList.remove('bg-cocoa', 'text-parchment');
+        subBtn.classList.add('text-cocoa/75');
+      } else {
+        subBtn.classList.add('bg-cocoa', 'text-parchment');
+        subBtn.classList.remove('text-cocoa/75');
+        onetimeBtn.classList.remove('bg-cocoa', 'text-parchment');
+        onetimeBtn.classList.add('text-cocoa/75');
+      }
+      updateVarietySummary();
+    }
+
+    function adjustVarietyBar(id, delta) {
+      const totalSelected = Object.values(varietyCounts).reduce((a, b) => a + b, 0);
+      if (delta > 0 && totalSelected >= 4) return;
+      if (delta < 0 && varietyCounts[id] <= 0) return;
+
+      varietyCounts[id] += delta;
+      renderVarietySelectors();
+    }
+
+    function renderVarietySelectors() {
+      const container = document.getElementById('variety-selectors');
+      container.innerHTML = PRODUCTS.map(p => `
+        <div class="bg-parchment-card p-3.5 rounded-2xl border border-cocoa/10 flex items-center justify-between gap-3">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-serif font-bold text-base text-cocoa">${p.name}</span>
+              <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-parchment text-cocoa/75">${p.badge}</span>
+            </div>
+            <p class="text-xs text-cocoa/70">${p.baseAndVeggies}</p>
+          </div>
+          <div class="flex items-center gap-2 bg-parchment rounded-full border border-cocoa/15 px-2.5 py-1">
+            <button type="button" onclick="adjustVarietyBar('${p.id}', -1)" class="w-7 h-7 rounded-full hover:bg-parchment-dark font-bold text-cocoa cursor-pointer">−</button>
+            <span class="text-sm font-bold w-5 text-center">${varietyCounts[p.id]}</span>
+            <button type="button" onclick="adjustVarietyBar('${p.id}', 1)" class="w-7 h-7 rounded-full hover:bg-parchment-dark font-bold text-cocoa cursor-pointer">+</button>
+          </div>
+        </div>
+      `).join('');
+      updateVarietySummary();
+    }
+
+    function updateVarietySummary() {
+      const count = Object.values(varietyCounts).reduce((a, b) => a + b, 0);
+      const countEl = document.getElementById('variety-count');
+      const priceEl = document.getElementById('variety-price');
+      const addBtn = document.getElementById('add-variety-btn');
+
+      countEl.textContent = count;
+      const baseTotal = 5.49 * 4; // $21.96
+      const discountRate = boxFrequency === 'sub' ? 0.25 : 0.15;
+      const finalPrice = baseTotal * (1 - discountRate);
+
+      priceEl.textContent = `$${finalPrice.toFixed(2)}`;
+      addBtn.disabled = count !== 4;
+      addBtn.textContent = count === 4 ? 'Add 4-Bar Box to Cart' : `Select ${4 - count} More Bar${4 - count === 1 ? '' : 's'}`;
+    }
+
+    function addVarietyBoxToCart() {
+      const count = Object.values(varietyCounts).reduce((a, b) => a + b, 0);
+      if (count !== 4) return;
+
+      const summaryParts = PRODUCTS
+        .filter(p => varietyCounts[p.id] > 0)
+        .map(p => `${varietyCounts[p.id]}x ${p.name}`);
+
+      const baseTotal = 5.49 * 4;
+      const discountRate = boxFrequency === 'sub' ? 0.25 : 0.15;
+      const bundlePrice = Number((baseTotal * (1 - discountRate)).toFixed(2));
+      const label = boxFrequency === 'sub' ? '4-Bar Family Variety Box (Monthly Sub)' : '4-Bar Family Variety Box (15% Off)';
+
+      cart.push({
+        id: `bundle-${Date.now()}`,
+        name: label,
+        subtitle: summaryParts.join(', '),
+        price: bundlePrice,
+        originalPrice: baseTotal,
+        qty: 1,
+        isBundle: true
+      });
+
+      updateCartUI();
+      closeVarietyModal();
+      toggleCart(true);
+    }
+
+    // Mobile Menu Toggle
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      menu.classList.toggle('hidden');
+    }
+
+    // Newsletter Form Handler
+    function handleNewsletterSubmit(e) {
+      e.preventDefault();
+      const input = document.getElementById('newsletter-email');
+      const feedback = document.getElementById('newsletter-feedback');
+      if (input.value.trim()) {
+        feedback.classList.remove('hidden');
+        input.value = '';
+      }
+    }
+
+    // Checkout & Info Modals (No alert() used!)
+    function handleCheckout() {
+      toggleCart(false);
+      showInfoModal(
+        'Order Ready for Checkout!',
+        'Thank you for choosing Lore’s Luscious Chocolate! Your 100% vegan, veggie-infused bars are backed by our Picky-Eater & Chocoholic Promise. (Demo storefront checkout complete.)'
+      );
+      cart = [];
+      updateCartUI();
+    }
+
+    function showInfoModal(title, body) {
+      document.getElementById('info-modal-title').textContent = title;
+      document.getElementById('info-modal-body').textContent = body;
+      const modal = document.getElementById('info-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeInfoModal() {
+      const modal = document.getElementById('info-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // Toast Helper
+    let toastTimer;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 2600);
+    }
+
+    // Initialize Page
+    window.addEventListener('DOMContentLoaded', () => {
+      renderProducts();
+      updateCartUI();
+    });
+  </script>
+</body>
+</html>
